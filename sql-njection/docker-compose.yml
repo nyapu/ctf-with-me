@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  sqlinjection:
+    build: ./sql-injection
+    container_name: sqlinjection-ctf
+    ports:
+      - "8082:80"
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:5.7
+    container_name: sqli-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ctf
+    volumes:
+      - sqli-db:/var/lib/mysql
+
+volumes:
+  sqli-db:
+
