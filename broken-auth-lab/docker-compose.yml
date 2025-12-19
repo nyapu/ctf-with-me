@@ -1,0 +1,9 @@
+version: "3.8"
+
+services:
+  broken-auth:
+    build: ./broken-auth
+    container_name: broken-auth-ctf
+    ports:
+      - "8081:80"
+
